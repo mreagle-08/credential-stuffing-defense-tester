@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PCIC Defense – Security Scorecard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+        </div>
+        <div>
+          <span class="brand-title">PCIC DEFENSE</span>
+          <span class="brand-sub">Defense Tester</span>
+        </div>
+      </div>
+
+      <nav class="side-nav">
+        <a href="/dashboard">Overview</a>
+        <a href="/login">Login Testbed</a>
+        <a href="/comparison">Before / After</a>
+        <a href="/scorecard" class="active">Scorecard</a>
+        <a href="/logs">Activity Logs</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <strong>PCIC Cyber Team 3</strong>
+        <span>v1.0 • Demo Mode</span>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <h1>Security Scorecard</h1>
+          <p class="subtitle">Evaluate the five security protections</p>
+        </div>
+        <div class="topbar-right">
+          <span class="demo-pill"><span class="dot"></span>Demo Mode</span>
+          <div class="avatar">EA</div>
+        </div>
+      </header>
+
+      <section class="scorecard-grid">
+        <div class="card overall-card">
+          <div class="score-ring" aria-label="Overall security score 85 percent">
+            <span>85%</span>
+          </div>
+          <h2>Overall Score</h2>
+          <span class="badge ok">Good</span>
+          <p class="muted">
+            Your hardened environment is well protected! Consider improving the items marked as
+            <strong>Needs Review</strong>.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2>Remediation Scorecard</h2>
+            <span class="badge blue">5 Protections</span>
+          </div>
+
+          <div class="score-list">
+            <div class="score-item">
+              <div class="score-meta">
+                <span>Rate Limiting</span>
+                <div class="score-right">
+                  <strong>100%</strong>
+                  <span class="badge ok">Passed</span>
+                </div>
+              </div>
+              <div class="progress-track"><div class="progress-fill primary" style="width:100%"></div></div>
+            </div>
+
+            <div class="score-item">
+              <div class="score-meta">
+                <span>Account Lockout</span>
+                <div class="score-right">
+                  <strong>90%</strong>
+                  <span class="badge ok">Passed</span>
+                </div>
+              </div>
+              <div class="progress-track"><div class="progress-fill ok" style="width:90%"></div></div>
+            </div>
+
+            <div class="score-item">
+              <div class="score-meta">
+                <span>Mock CAPTCHA</span>
+                <div class="score-right">
+                  <strong>80%</strong>
+                  <span class="badge warn">Needs Review</span>
+                </div>
+              </div>
+              <div class="progress-track"><div class="progress-fill warn" style="width:80%"></div></div>
+            </div>
+
+            <div class="score-item">
+              <div class="score-meta">
+                <span>Error Message Safety</span>
+                <div class="score-right">
+                  <strong>100%</strong>
+                  <span class="badge ok">Passed</span>
+                </div>
+              </div>
+              <div class="progress-track"><div class="progress-fill primary" style="width:100%"></div></div>
+            </div>
+
+            <div class="score-item">
+              <div class="score-meta">
+                <span>Timing Consistency</span>
+                <div class="score-right">
+                  <strong>75%</strong>
+                  <span class="badge warn">Needs Review</span>
+                </div>
+              </div>
+              <div class="progress-track"><div class="progress-fill warn" style="width:75%"></div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

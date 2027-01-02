@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PCIC Defense – Before / After Comparison</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+        </div>
+        <div>
+          <span class="brand-title">PCIC DEFENSE</span>
+          <span class="brand-sub">Defense Tester</span>
+        </div>
+      </div>
+
+      <nav class="side-nav">
+        <a href="/dashboard">Overview</a>
+        <a href="/login">Login Testbed</a>
+        <a href="/comparison" class="active">Before / After</a>
+        <a href="/scorecard">Scorecard</a>
+        <a href="/logs">Activity Logs</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <strong>PCIC Cyber Team 3</strong>
+        <span>v1.0 • Demo Mode</span>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <h1>Before / After Comparison</h1>
+          <p class="subtitle">Compare Vulnerable vs. Hardened environment performance</p>
+        </div>
+        <div class="topbar-right">
+          <span class="demo-pill"><span class="dot"></span>Demo Mode</span>
+          <div class="avatar">EA</div>
+        </div>
+      </header>
+
+      <section class="charts-grid">
+        <div class="card">
+          <div class="card-head">
+            <h2>Login Events Trend (Before vs After)</h2>
+            <div class="seg-control" id="rangeSwitch">
+              <button type="button" data-range="1h">1h</button>
+              <button type="button" data-range="24h">24h</button>
+              <button type="button" data-range="7d" class="active">7d</button>
+              <button type="button" data-range="30d">30d</button>
+            </div>
+          </div>
+          <div class="chart-box">
+            <canvas id="trendChart"></canvas>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2>Environment Comparison</h2>
+          </div>
+          <div class="chart-box">
+            <canvas id="comparisonBarChart"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>Results Comparison Summary</h2>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Metric</th>
+                <th>Vulnerable (Before)</th>
+                <th>Hardened (After)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Blocked Attempts</td>
+                <td>42 (16.8%)</td>
+                <td>116 (46.4%)</td>
+              </tr>
+              <tr>
+                <td>Successful Logins</td>
+                <td>208 (83.2%)</td>
+                <td>284 (53.6%)</td>
+              </tr>
+              <tr>
+                <td>Protection Status</td>
+                <td><span class="badge danger">Failed</span></td>
+                <td><span class="badge ok">Passed</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>

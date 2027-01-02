@@ -1,11 +1,124 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <title>Login</title>
-  </head>
-  <body>
-    <h1>Credential Stuffing Defense Tester</h1>
-    <p>Flask is connected to the frontend.</p>
-  </body>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PCIC Defense – Login Testbed</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}" />
+</head>
+<body>
+  <div class="login-container">
+    <!-- Top Brand Header -->
+    <header class="brand-header">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+        </div>
+        <div>
+          <span class="brand-title">PCIC DEFENSE</span>
+          <span class="brand-sub">Credential Stuffing Defense Tester</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span class="demo-pill"><span class="dot"></span>Demo Mode</span>
+        <a href="/dashboard" class="nav-link">Dashboard →</a>
+      </div>
+    </header>
+
+    <!-- Page Title -->
+    <section class="page-intro">
+      <h1>Login Testbed</h1>
+      <p>Demonstrate vulnerable and hardened login behavior using synthetic accounts in an isolated environment.</p>
+    </section>
+
+    <!-- Mode Toggle (Mobile-friendly) -->
+    <div class="env-toggle" role="tablist" aria-label="Environment mode">
+      <button type="button" class="toggle-btn active" data-mode="vulnerable" id="btnVulnerable">
+        <span class="status-dot warn"></span> Vulnerable Demo
+      </button>
+      <button type="button" class="toggle-btn" data-mode="hardened" id="btnHardened">
+        <span class="status-dot ok"></span> Hardened Demo
+      </button>
+    </div>
+
+    <!-- Main Testbed Card -->
+    <main class="testbed-grid">
+      <section class="card login-card" id="loginCard">
+        <div class="status-banner warn" id="statusBanner">
+          <span>⚠ Vulnerable Demo: No security protections applied</span>
+          <span class="badge warn" id="statusBadge">Unprotected</span>
+        </div>
+
+        <div class="card-heading">
+          <div class="avatar-ring">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="8" r="4"/>
+              <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+            </svg>
+          </div>
+          <h2>Demo Login</h2>
+          <p id="loginSubtitle">Try logging in to observe unprotected behavior</p>
+        </div>
+
+        <form id="loginForm" novalidate>
+          <input type="hidden" id="envMode" name="mode" value="vulnerable" />
+
+          <div class="form-group">
+            <label for="username">Username</label>
+            <input type="text" id="username" name="username" placeholder="demo_user" autocomplete="username" required />
+          </div>
+
+          <div class="form-group">
+            <label for="password">Password</label>
+            <div class="password-wrap">
+              <input type="password" id="password" name="password" placeholder="Enter password" autocomplete="current-password" required />
+              <button type="button" class="eye-btn" id="togglePassword" aria-label="Show password">Show</button>
+            </div>
+          </div>
+
+          <!-- Mock CAPTCHA (Shown in Hardened mode when triggered) -->
+          <div class="captcha-box hidden" id="captchaBox">
+            <label class="checkbox-label">
+              <input type="checkbox" id="mockCaptcha" />
+              <span>Mock CAPTCHA: I am not a bot</span>
+            </label>
+            <span class="badge blue">Hardened</span>
+          </div>
+
+          <div class="feedback hidden" id="loginFeedback" role="alert"></div>
+
+          <button type="submit" class="btn-primary warn" id="submitBtn">Demo Login</button>
+        </form>
+      </section>
+
+      <!-- Simulation Runner Card -->
+      <aside class="card sim-card">
+        <h3>Run Simulation</h3>
+        <p class="muted">Select an attack scenario and run a safe demonstration against the active environment.</p>
+
+        <div class="form-group">
+          <label for="scenarioSelect">Attack Scenario</label>
+          <select id="scenarioSelect">
+            <option value="stuffing">Common Credential Stuffing</option>
+            <option value="bruteforce">Brute Force Burst (50 reqs)</option>
+            <option value="ratelimit">Rate Limit Threshold Test</option>
+          </select>
+        </div>
+
+        <button type="button" class="btn-primary" id="runSimBtn">▶ Run Demo</button>
+
+        <div class="sim-output hidden" id="simOutput"></div>
+
+        <p class="footnote">Synthetic accounts only • Isolated local environment</p>
+      </aside>
+    </main>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/login.js') }}"></script>
+</body>
 </html>
